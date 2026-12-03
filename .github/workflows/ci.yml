@@ -1,0 +1,48 @@
+# Pipeline de integración continua de la calculadora.
+# Fase de commit (Tema 4): rápida, en cada push y pull request.
+name: CI calculadora
+
+on:
+  push:
+    branches: ["**"]        # cualquier rama
+  pull_request:             # y toda PR hacia main
+
+jobs:
+  # Etapa 1: análisis estático. Si falla, no se gastan minutos en pruebas.
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4          # 1. Obtener el código del commit
+      - uses: actions/setup-python@v5      # 2. Preparar el entorno
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Estilo (flake8)
+        run: flake8 calculadora tests --max-line-length=100
+
+  # Etapa 2: pruebas unitarias + cobertura. "needs" es la llave de paso.
+  test:
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Pruebas unitarias con cobertura
+        # --cov-fail-under: umbral absoluto; el build se pone rojo si baja de 80 %
+        run: >
+          pytest -v
+          --cov=calculadora --cov-report=term-missing
+          --cov-report=xml:results/coverage.xml
+          --junit-xml=results/junit.xml
+          --cov-fail-under=80
+      - name: Publicar informes como artefacto
+        if: always()                       # también cuando las pruebas fallan
+        uses: actions/upload-artifact@v4
+        with:
+          name: informes
+          path: results/
