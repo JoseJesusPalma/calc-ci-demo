@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Calculadora CI · Demo de integración continua
 
 [![CI calculadora](https://github.com/elmulix/calc-ci-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/elmulix/calc-ci-demo/actions/workflows/ci.yml)
@@ -6,7 +7,7 @@ Repositorio mínimo para la asignatura **Entornos de Integración y Entrega Cont
 Una calculadora en Python con pruebas `pytest` y un pipeline de **GitHub Actions** que se ejecuta en cada push y pull request.
 
 ## Qué hay dentro
-
+???
 ```
 calculadora/calc.py          # código de la aplicación
 tests/test_calc.py           # pruebas unitarias (pytest)
@@ -66,3 +67,7 @@ flowchart LR
 
 ---
 Material docente · Maestría en Desarrollo y Operaciones de Software (UNIR). GitHub Actions es una herramienta externa al temario base.
+=======
+# calc-ci-demo
+este es una actividad de mi maestría para mi primer pipeline
+>>>>>>> b41a8089aa5f8e4a7630aa78367840e50840f3f9
