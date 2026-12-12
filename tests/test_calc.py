@@ -41,3 +41,7 @@ def test_convertir_a_numero(texto, esperado):
 def test_convertir_a_numero_invalido(invalido):
     with pytest.raises(TypeError):
         calc.convertir_a_numero(invalido)
+
+@pytest.mark.parametrize("a, b, esperado", [(2, 3, 8), (5, 0, 1), (3, 2, 9)])
+def test_potencia(a, b, esperado):
+    assert calc.potencia(a, b) == esperado
