@@ -20,9 +20,11 @@ def sumar(a, b):
 def restar(a, b):
     return a - b
 
+
 def multiplicar(a, b):
     # TODO caso guiado: el alumno puede introducir aquí un error a propósito
     return a * b
+
 
 def dividir(a, b):
     """Divide a entre b. La división por cero es un error controlado."""
