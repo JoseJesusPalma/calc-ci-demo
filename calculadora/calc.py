@@ -30,6 +30,7 @@ def dividir(a, b):
         raise ZeroDivisionError("No se puede dividir por cero")
     return a / b
 
+
 def potencia(a, b):
     """Calcula a elevado a la potencia b."""
     return a ** b
